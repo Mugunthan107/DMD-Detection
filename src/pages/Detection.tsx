@@ -6,6 +6,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Upload, FileText, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import gaitAnalysis from "@/assets/gait-analysis.jpg";
+import wearableSensors from "@/assets/wearable-sensors.jpg";
 
 interface PatientData {
   patient_id?: string | number;
@@ -147,19 +149,60 @@ const Detection = () => {
   }, [handleFileUpload]);
 
   return (
-    <div className="container py-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 text-center">
-          <h1 className="mb-4 text-3xl font-bold">DMD Gait Data Detection Tool</h1>
+    <div className="container py-8 relative">
+      <div className="absolute inset-0 opacity-10">
+        <img 
+          src={gaitAnalysis} 
+          alt="Gait Analysis Background" 
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="mx-auto max-w-6xl relative z-10">
+        <div className="mb-8 text-center animate-fade-in-up">
+          <h1 className="mb-4 text-3xl font-bold animate-pulse-glow">DMD Gait Data Detection Tool</h1>
           <p className="text-lg text-muted-foreground">
             Upload CSV files containing patient gait analysis data to get ML-powered risk predictions.
           </p>
         </div>
+        
+        <div className="mb-8 grid gap-6 md:grid-cols-2">
+          <Card className="hover-lift animate-slide-in-left">
+            <CardHeader>
+              <CardTitle>Gait Analysis Technology</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <img 
+                src={gaitAnalysis} 
+                alt="Gait Analysis" 
+                className="w-full h-32 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">
+                Advanced motion tracking and biomechanical analysis for precise gait pattern detection.
+              </p>
+            </CardContent>
+          </Card>
+          
+          <Card className="hover-lift animate-slide-in-right">
+            <CardHeader>
+              <CardTitle>Sensor Integration</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <img 
+                src={wearableSensors} 
+                alt="Wearable Sensors" 
+                className="w-full h-32 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">
+                Wearable sensors collect real-time data for comprehensive movement analysis.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
 
-        <Card className="mb-8">
+        <Card className="mb-8 hover-lift animate-fade-in-up" style={{animationDelay: '0.3s'}}>
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
-              <Upload className="h-5 w-5" />
+              <Upload className="h-5 w-5 animate-bounce-subtle" />
               <span>Upload Gait Data</span>
             </CardTitle>
             <CardDescription>
@@ -202,7 +245,7 @@ const Detection = () => {
         {isUploaded && csvData.length > 0 && (
           <>
             <div className="mb-8 grid gap-4 md:grid-cols-3">
-              {['low', 'medium', 'high'].map((status) => {
+              {['low', 'medium', 'high'].map((status, index) => {
                 const count = csvData.filter(
                   (patient) => (patient.status || patient.prediction || "").toLowerCase() === status
                 ).length;
@@ -210,19 +253,23 @@ const Detection = () => {
                 const Icon = statusInfo.icon;
 
                 return (
-                  <Card key={status}>
+                  <Card 
+                    key={status}
+                    className="hover-lift animate-fade-in-up"
+                    style={{animationDelay: `${index * 0.1}s`}}
+                  >
                     <CardContent className="flex items-center space-x-4 p-6">
-                      <div className={`rounded-full p-3 ${
+                      <div className={`rounded-full p-3 animate-pulse-glow ${
                         status === 'high' ? 'bg-destructive/10' :
                         status === 'medium' ? 'bg-warning/10' : 'bg-success/10'
                       }`}>
-                        <Icon className={`h-6 w-6 ${
+                        <Icon className={`h-6 w-6 animate-bounce-subtle ${
                           status === 'high' ? 'text-destructive' :
                           status === 'medium' ? 'text-warning' : 'text-success'
                         }`} />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold">{count}</p>
+                        <p className="text-2xl font-bold animate-pulse">{count}</p>
                         <p className="text-sm capitalize text-muted-foreground">
                           {status} Risk
                         </p>
@@ -233,9 +280,9 @@ const Detection = () => {
               })}
             </div>
 
-            <Card>
+            <Card className="hover-lift animate-fade-in-up" style={{animationDelay: '0.4s'}}>
               <CardHeader>
-                <CardTitle>ML Predictions</CardTitle>
+                <CardTitle className="animate-pulse-glow">ML Predictions</CardTitle>
                 <CardDescription>
                   Risk predictions for {csvData.length} patients
                 </CardDescription>

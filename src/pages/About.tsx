@@ -12,6 +12,8 @@ import {
   Microscope,
   Heart
 } from "lucide-react";
+import medicalTeam from "@/assets/medical-team.jpg";
+import medicalResearch from "@/assets/medical-research.jpg";
 
 const About = () => {
   const projectGoals = [
@@ -40,22 +42,48 @@ const About = () => {
 
 
   return (
-    <div className="container py-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-12 text-center">
-          <h1 className="mb-4 text-3xl font-bold">About This Project</h1>
+    <div className="container py-8 relative">
+      <div className="absolute inset-0 opacity-10">
+        <img 
+          src={medicalTeam} 
+          alt="Medical Team Background" 
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="mx-auto max-w-4xl relative z-10">
+        <div className="mb-12 text-center animate-fade-in-up">
+          <h1 className="mb-4 text-3xl font-bold animate-pulse-glow">About This Project</h1>
           <p className="text-lg text-muted-foreground">
             Understanding our mission, approach, and technical methodology
           </p>
+        </div>
+        
+        <div className="mb-12">
+          <Card className="hover-lift animate-slide-in-left">
+            <CardHeader>
+              <CardTitle>Our Research Team</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <img 
+                src={medicalTeam} 
+                alt="Medical Research Team" 
+                className="w-full h-48 object-cover rounded-lg mb-4"
+              />
+              <p className="text-muted-foreground">
+                Collaborative effort bringing together expertise in medical research, 
+                data science, and clinical practice to advance DMD understanding.
+              </p>
+            </CardContent>
+          </Card>
         </div>
 
 
 
         <section className="mb-12">
-          <Card className="border-primary/20 bg-primary/5">
+          <Card className="border-primary/20 bg-primary/5 hover-lift animate-slide-in-right">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
-                <Users className="h-5 w-5 text-primary" />
+                <Users className="h-5 w-5 text-primary animate-bounce-subtle" />
                 <span>Development Team</span>
               </CardTitle>
             </CardHeader>
@@ -64,19 +92,19 @@ const About = () => {
                 This DMD Detector is developed by a dedicated team of researchers and developers:
               </p>
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="space-y-1">
+                <div className="space-y-1 animate-fade-in-up" style={{animationDelay: '0.1s'}}>
                   <p className="font-medium">Mugunthan N</p>
                   <p className="text-sm text-muted-foreground">Lead Developer & Project Coordinator</p>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 animate-fade-in-up" style={{animationDelay: '0.2s'}}>
                   <p className="font-medium">Niranjan Kumar P</p>
                   <p className="text-sm text-muted-foreground">Research & Data Analysis</p>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 animate-fade-in-up" style={{animationDelay: '0.3s'}}>
                   <p className="font-medium">Mohan Sarathi S</p>
                   <p className="text-sm text-muted-foreground">Frontend Development & UI/UX</p>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 animate-fade-in-up" style={{animationDelay: '0.4s'}}>
                   <p className="font-medium">Mohammed Abdul Wasim M</p>
                   <p className="text-sm text-muted-foreground">Backend Development & ML Integration</p>
                 </div>
@@ -110,14 +138,18 @@ const About = () => {
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-bold">Project Objectives</h2>
+          <h2 className="mb-6 text-2xl font-bold animate-fade-in-up">Project Objectives</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {projectGoals.map((goal, index) => (
-              <Card key={index} className="transition-all hover:shadow-lg">
+              <Card 
+                key={index} 
+                className="transition-all duration-300 hover:shadow-xl hover-lift animate-fade-in-up"
+                style={{animationDelay: `${index * 0.15}s`}}
+              >
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-3 text-lg">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                      <goal.icon className="h-5 w-5 text-primary" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 animate-pulse-glow">
+                      <goal.icon className="h-5 w-5 text-primary animate-bounce-subtle" />
                     </div>
                     <span>{goal.title}</span>
                   </CardTitle>
