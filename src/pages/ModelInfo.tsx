@@ -10,8 +10,6 @@ import {
   Target,
   ArrowRight
 } from "lucide-react";
-import medicalResearch from "@/assets/medical-research.jpg";
-import wearableSensors from "@/assets/wearable-sensors.jpg";
 
 const ModelInfo = () => {
   const inputDataTypes = [
@@ -85,53 +83,24 @@ const ModelInfo = () => {
   ];
 
   return (
-    <div className="container py-8 relative">
-      <div className="absolute inset-0 opacity-10">
-        <img 
-          src={medicalResearch} 
-          alt="Medical Research Background" 
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div className="mx-auto max-w-6xl relative z-10">
-        <div className="mb-12 text-center animate-fade-in-up">
-          <h1 className="mb-4 text-3xl font-bold animate-pulse-glow">How Detection Works</h1>
+    <div className="container py-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 text-center">
+          <h1 className="mb-4 text-3xl font-bold">How Detection Works</h1>
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
             Our detection system combines multiple data sources and advanced analytics to support 
             clinical assessment and monitoring of Duchenne Muscular Dystrophy progression.
           </p>
         </div>
-        
-        <div className="mb-12">
-          <Card className="hover-lift animate-slide-in-left">
-            <CardHeader>
-              <CardTitle>Advanced Research Infrastructure</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <img 
-                src={medicalResearch} 
-                alt="Medical Research Laboratory" 
-                className="w-full h-48 object-cover rounded-lg mb-4"
-              />
-              <p className="text-muted-foreground">
-                State-of-the-art laboratory equipment and computational resources enable 
-                comprehensive analysis of gait patterns and biomechanical data.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
 
         <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold animate-fade-in-up">Detection Process</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold">Detection Process</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
               <div key={step.step} className="relative">
-                <Card 
-                  className="h-full transition-all duration-300 hover:shadow-xl hover-lift animate-fade-in-up"
-                  style={{animationDelay: `${index * 0.2}s`}}
-                >
+                <Card className="h-full transition-all hover:shadow-lg">
                   <CardHeader className="text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold animate-pulse-glow">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
                       {step.step}
                     </div>
                     <CardTitle className="text-lg">{step.title}</CardTitle>
@@ -143,7 +112,7 @@ const ModelInfo = () => {
                   </CardContent>
                 </Card>
                 {index < processSteps.length - 1 && (
-                  <ArrowRight className="absolute -right-3 top-1/2 hidden h-6 w-6 -translate-y-1/2 text-primary lg:block animate-bounce-subtle" />
+                  <ArrowRight className="absolute -right-3 top-1/2 hidden h-6 w-6 -translate-y-1/2 text-primary lg:block" />
                 )}
               </div>
             ))}
@@ -151,18 +120,14 @@ const ModelInfo = () => {
         </section>
 
         <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold animate-fade-in-up">Input Data Sources</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold">Input Data Sources</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {inputDataTypes.map((dataType, index) => (
-              <Card 
-                key={index} 
-                className="transition-all duration-300 hover:shadow-xl hover-lift animate-fade-in-up"
-                style={{animationDelay: `${index * 0.15}s`}}
-              >
+              <Card key={index} className="transition-all hover:shadow-lg">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 animate-pulse-glow">
-                      <dataType.icon className="h-5 w-5 text-primary animate-bounce-subtle" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                      <dataType.icon className="h-5 w-5 text-primary" />
                     </div>
                     <span>{dataType.title}</span>
                   </CardTitle>
@@ -197,12 +162,12 @@ const ModelInfo = () => {
 
 
         <section>
-          <h2 className="mb-8 text-center text-2xl font-bold animate-fade-in-up">Clinical Applications</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold">Clinical Applications</h2>
           <div className="grid gap-6 md:grid-cols-3">
-            <Card className="border-success/20 bg-success/5 hover-lift animate-slide-in-left">
+            <Card className="border-success/20 bg-success/5">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-success">
-                  <CheckCircle className="h-5 w-5 animate-bounce-subtle" />
+                  <CheckCircle className="h-5 w-5" />
                   <span>Early Detection</span>
                 </CardTitle>
               </CardHeader>
@@ -214,10 +179,10 @@ const ModelInfo = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-warning/20 bg-warning/5 hover-lift animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+            <Card className="border-warning/20 bg-warning/5">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-warning">
-                  <Activity className="h-5 w-5 animate-bounce-subtle" style={{animationDelay: '0.5s'}} />
+                  <Activity className="h-5 w-5" />
                   <span>Progress Monitoring</span>
                 </CardTitle>
               </CardHeader>
@@ -229,10 +194,10 @@ const ModelInfo = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-primary/20 bg-primary/5 hover-lift animate-slide-in-right">
+            <Card className="border-primary/20 bg-primary/5">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-primary">
-                  <Heart className="h-5 w-5 animate-bounce-subtle" style={{animationDelay: '1s'}} />
+                  <Heart className="h-5 w-5" />
                   <span>Care Optimization</span>
                 </CardTitle>
               </CardHeader>

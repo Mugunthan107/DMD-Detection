@@ -11,8 +11,6 @@ import {
   ArrowRight,
   Dna
 } from "lucide-react";
-import dnaHero from "@/assets/dna-hero.jpg";
-import muscleFibers from "@/assets/muscle-fibers.jpg";
 
 const Home = () => {
   const features = [
@@ -40,38 +38,31 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/10 py-20">
-        <div className="absolute inset-0 opacity-10">
-          <img 
-            src={dnaHero} 
-            alt="DNA Structure Background" 
-            className="w-full h-full object-cover animate-float-slow"
-          />
-        </div>
-        <div className="container relative z-10">
+      <section className="relative bg-gradient-to-br from-primary/5 via-background to-accent/10 py-20">
+        <div className="container">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl animate-fade-in-up">
-              <span className="text-primary animate-pulse-glow">Duchenne Muscular Dystrophy</span>
+            <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              <span className="text-primary">Duchenne Muscular Dystrophy</span>
               <br />
               <span className="text-foreground">Awareness & Research</span>
             </h1>
             
-            <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl">
               Understanding DMD through advanced gait analysis, sensor data, and clinical research. 
               Supporting early detection and monitoring of this childhood-onset muscular condition 
               affecting muscle weakness, mobility, and cardiorespiratory function.
             </p>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center animate-fade-in-up" style={{animationDelay: '0.4s'}}>
-              <Button size="lg" asChild className="group hover-lift">
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
+              <Button size="lg" asChild className="group">
                 <Link to="/detection" className="flex items-center space-x-2">
-                  <FileSearch className="h-5 w-5 animate-bounce-subtle" />
+                  <FileSearch className="h-5 w-5" />
                   <span>Try Detection Tool</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
               
-              <Button size="lg" variant="outline" asChild className="hover-lift">
+              <Button size="lg" variant="outline" asChild>
                 <Link to="/model-info" className="flex items-center space-x-2">
                   <Info className="h-5 w-5" />
                   <span>Learn More</span>
@@ -82,16 +73,9 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-16 relative">
-        <div className="absolute inset-0 opacity-5">
-          <img 
-            src={muscleFibers} 
-            alt="Muscle Fibers Background" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="container relative z-10">
-          <div className="mx-auto max-w-3xl text-center animate-fade-in-up">
+      <section className="py-16">
+        <div className="container">
+          <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-3xl font-bold">Understanding DMD</h2>
             <p className="mb-8 text-lg text-muted-foreground">
               Duchenne Muscular Dystrophy is a genetic disorder characterized by progressive muscle 
@@ -101,13 +85,9 @@ const Home = () => {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {features.map((feature, index) => (
-              <Card 
-                key={index} 
-                className="transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover-lift animate-fade-in-up"
-                style={{animationDelay: `${index * 0.1}s`}}
-              >
+              <Card key={index} className="transition-all hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="text-center">
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 animate-pulse-glow">
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                     <feature.icon className="h-6 w-6 text-primary" />
                   </div>
                   <CardTitle className="text-lg">{feature.title}</CardTitle>
@@ -129,10 +109,10 @@ const Home = () => {
             <h3 className="mb-8 text-center text-2xl font-bold">Key Clinical Manifestations</h3>
             
             <div className="grid gap-6 md:grid-cols-3">
-              <Card className="hover-lift animate-slide-in-left">
+              <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2 text-lg">
-                    <Users className="h-5 w-5 text-primary animate-bounce-subtle" />
+                    <Users className="h-5 w-5 text-primary" />
                     <span>Early Onset</span>
                   </CardTitle>
                 </CardHeader>
@@ -144,10 +124,10 @@ const Home = () => {
                 </CardContent>
               </Card>
 
-              <Card className="hover-lift animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+              <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2 text-lg">
-                    <Activity className="h-5 w-5 text-primary animate-bounce-subtle" style={{animationDelay: '0.5s'}} />
+                    <Activity className="h-5 w-5 text-primary" />
                     <span>Gait Issues</span>
                   </CardTitle>
                 </CardHeader>
@@ -159,10 +139,10 @@ const Home = () => {
                 </CardContent>
               </Card>
 
-              <Card className="hover-lift animate-slide-in-right">
+              <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2 text-lg">
-                    <Heart className="h-5 w-5 text-primary animate-bounce-subtle" style={{animationDelay: '1s'}} />
+                    <Heart className="h-5 w-5 text-primary" />
                     <span>Complications</span>
                   </CardTitle>
                 </CardHeader>
